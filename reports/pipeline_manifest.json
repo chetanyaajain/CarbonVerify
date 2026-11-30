@@ -1,0 +1,190 @@
+{
+  "run_at": "2026-10-25T13:39:53+00:00",
+  "engine": "Apache Spark 3.5.3 (local[*], 8 cores)",
+  "stages": [
+    {
+      "name": "Ingest NIR spectra CSV",
+      "layer": "bronze",
+      "description": "Read 603-column spectral library with schema inference",
+      "rows": 1202,
+      "cols": 605,
+      "bytes": 7074583,
+      "source_bytes": 5717781,
+      "seconds": 5.77
+    },
+    {
+      "name": "Ingest geo-covariates CSV",
+      "layer": "bronze",
+      "description": "Read 220-column climate/terrain/remote-sensing covariates",
+      "rows": 1202,
+      "cols": 222,
+      "bytes": 806176,
+      "source_bytes": 1337723,
+      "seconds": 0.73
+    },
+    {
+      "name": "Data-quality validation",
+      "layer": "dq",
+      "description": "Rule-based checks computed in a single distributed pass",
+      "rows": "12 rules",
+      "passed": 12,
+      "seconds": 6.32
+    },
+    {
+      "name": "Join + enrich soil samples",
+      "layer": "silver",
+      "description": "Join on sample_id, derive SOC%, depth class, grid cell",
+      "rows": 1202,
+      "cols": 828,
+      "bytes": 7884904,
+      "seconds": 3.63
+    },
+    {
+      "name": "SOC by depth class",
+      "layer": "gold",
+      "description": "Distribution statistics per depth stratum",
+      "rows": 3,
+      "seconds": 0.57
+    },
+    {
+      "name": "SOC by observation year",
+      "layer": "gold",
+      "description": "Temporal profile of sampling and SOC",
+      "rows": 18,
+      "seconds": 0.77
+    },
+    {
+      "name": "1-degree spatial grid aggregation",
+      "layer": "gold",
+      "description": "Mean SOC per 1x1 degree cell for the map",
+      "rows": 417,
+      "seconds": 0.75
+    },
+    {
+      "name": "Spectral signatures by SOC class",
+      "layer": "gold",
+      "description": "Mean NIR spectrum per SOC class (601-band vector)",
+      "rows": 4,
+      "seconds": 4.9
+    },
+    {
+      "name": "Covariate-SOC correlation scan",
+      "layer": "gold",
+      "description": "Pearson r of 214 covariates vs log-SOC in one pass",
+      "rows": 217,
+      "seconds": 5.34
+    },
+    {
+      "name": "Spectral band-SOC correlation",
+      "layer": "gold",
+      "description": "Correlation of each wavelength with log-SOC",
+      "rows": 601,
+      "seconds": 12.12
+    },
+    {
+      "name": "Top-ranked samples per grid cell",
+      "layer": "gold",
+      "description": "Window function: richest sample per cell",
+      "rows": 299,
+      "seconds": 0.72
+    }
+  ],
+  "data_quality": [
+    {
+      "rule": "sample_id unique",
+      "table": "nir_spectra",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "sample_id unique",
+      "table": "geo_covariates",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "spectrum complete (601 bands)",
+      "table": "nir_spectra",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "absorbance in [0, 3]",
+      "table": "nir_spectra",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "target present",
+      "table": "nir_spectra",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "SOC% physically valid (0-60%)",
+      "table": "nir_spectra",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "latitude valid",
+      "table": "geo_covariates",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "longitude valid",
+      "table": "geo_covariates",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "depth upper < lower",
+      "table": "geo_covariates",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "observation year 1990-2025",
+      "table": "geo_covariates",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    },
+    {
+      "rule": "covariates complete",
+      "table": "geo_covariates",
+      "failed": 0,
+      "total": 219,
+      "pass_rate": 100.0,
+      "severity": "warn"
+    },
+    {
+      "rule": "every spectrum has covariates",
+      "table": "join",
+      "failed": 0,
+      "total": 1202,
+      "pass_rate": 100.0,
+      "severity": "error"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "1. Spark ETL -> bronze / silver / gold lake": 44.7,
+  "2. Build simulated MRV project registry": 0.6,
+  "3. Spark MLlib distributed baseline": 557.8,
+  "4. Train + benchmark SOC models": 136.1,
+  "5. Spark distributed batch scoring benchmark": 41.9,
+  "6. Verify registry + write audit ledger": 0.6
+}

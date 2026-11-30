@@ -1,0 +1,22 @@
+{
+  "engine": "Spark 3.5.3 MLlib",
+  "split": "80/20 random hold-out (seed 42)",
+  "n_train": 962,
+  "n_test": 240,
+  "results": [
+    {
+      "model": "Spark MLlib Random Forest (PCA-30 + site)",
+      "r2": 0.7406036535839372,
+      "rmse": 0.2647722967949313,
+      "seconds": 257.4,
+      "notes": "150 trees; 3-fold CrossValidator over maxDepth in {8,12} -> best 12"
+    },
+    {
+      "model": "Spark MLlib GBT (PCA-30 + site)",
+      "r2": 0.6422423950712118,
+      "rmse": 0.31094605596789154,
+      "seconds": 73.7,
+      "notes": "60 boosting rounds, depth 5"
+    }
+  ]
+}

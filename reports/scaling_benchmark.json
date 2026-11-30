@@ -1,0 +1,34 @@
+{
+  "engine": "Spark 3.5.3 mapInPandas + broadcast model",
+  "cores": 8,
+  "benchmark": [
+    {
+      "replicas": 1,
+      "rows": 1202,
+      "seconds": 8.73,
+      "rows_per_sec": 137.6,
+      "spectral_values": 722402
+    },
+    {
+      "replicas": 4,
+      "rows": 4808,
+      "seconds": 8.93,
+      "rows_per_sec": 538.5,
+      "spectral_values": 2889608
+    },
+    {
+      "replicas": 16,
+      "rows": 19232,
+      "seconds": 9.29,
+      "rows_per_sec": 2070.5,
+      "spectral_values": 11558432
+    },
+    {
+      "replicas": 64,
+      "rows": 76928,
+      "seconds": 12.42,
+      "rows_per_sec": 6191.6,
+      "spectral_values": 46233728
+    }
+  ]
+}

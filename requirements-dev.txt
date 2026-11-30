@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==8.3.3
+httpx==0.27.2          # FastAPI TestClient
+playwright==1.48.2     # browser E2E tests; drives the installed Microsoft Edge (no browser download)

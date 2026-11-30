@@ -1,0 +1,1 @@
+{"tampered_block":2,"change":"issuable_tco2e 155,205 -> 205,205","result":{"valid":false,"blocks":12,"broken_at":2,"reason":"report content altered"},"real_ledger":{"valid":true,"blocks":12,"head":"4a632797cf88f6ca7e65f601d02d58828927b87140007100fb857acabf91dd88"}}

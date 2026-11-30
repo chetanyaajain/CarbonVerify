@@ -1,0 +1,104 @@
+1
+00:00:16,949 --> 00:00:24,300
+Let light measure the carbon
+Near-infrared light reveals soil chemistry — each carbon level leaves its own spectral fingerprint
+
+2
+00:00:30,150 --> 00:00:35,899
+Two components, one platform
+① Predict and map soil carbon     ② Automatically verify carbon-credit claims
+
+3
+00:00:36,199 --> 00:00:42,949
+Built like a production big-data system
+Apache Spark  ·  bronze → silver → gold Parquet lakehouse  ·  12 quality rules  ·  ML  ·  audit ledger
+
+4
+00:00:43,149 --> 00:00:50,499
+One dashboard, every number live
+8-page web app on a FastAPI backend, computed straight from the data pipeline
+
+5
+00:00:50,699 --> 00:00:57,049
+Soil carbon, mapped across the USA
+Lab-measured SOC at 1,202 sites + an interpolated surface, filterable by depth
+
+6
+00:00:57,149 --> 00:01:01,399
+…and how sure we are, everywhere
+Every prediction carries a 90% conformal interval — darker blue means less certain
+
+7
+00:01:01,599 --> 00:01:08,949
+Any spectrum in. Carbon out — with honest uncertainty
+SNV + derivative preprocessing → PLSR + LightGBM ensemble → 90% range + applicability-domain check
+
+8
+00:01:09,049 --> 00:01:13,099
+Thousands of samples at once
+Upload a CSV of spectra, download predictions — Spark scores 6,000+ spectra per second
+
+9
+00:01:13,299 --> 00:01:21,149
+Seven models tested. The best one kept.
+R² 0.79 under random CV  ·  0.69 on unseen regions  ·  spectra beat satellite data alone (0.53)
+
+10
+00:01:21,349 --> 00:01:27,199
+Eleven carbon projects, audited automatically
+Each submits soil samples + its claim — the engine returns a decision in seconds
+
+11
+00:01:27,499 --> 00:01:33,749
+How every claim is judged
+Re-measure from spectra → audit lab data → 11 checks → conservative credits (Verra VM0042 / IPCC 2006)
+
+12
+00:01:33,949 --> 00:01:40,799
+Honest claim → Verified
+Paired re-measurement of 20 plots  ·  credits from the 90% lower confidence bound
+
+13
+00:01:40,999 --> 00:01:49,849
+Inflated lab results? Caught.
+Lab values ran 28% above what the spectra support (p ≈ 2×10⁻¹¹) → flagged, 0 credits issued
+
+14
+00:01:50,049 --> 00:01:55,399
+Copied samples? Rejected.
+Disguised copies detected even after rescaling — with zero false alarms on 1,202 real samples
+
+15
+00:01:55,599 --> 00:01:59,749
+Anyone can submit a project
+Upload a CSV of soil samples, declare the claim, press verify
+
+16
+00:01:59,849 --> 00:02:04,299
+A decision in seconds
+Verified — and written straight into the audit ledger
+
+17
+00:02:04,499 --> 00:02:08,649
+A certificate for every decision
+Printable statement carrying the report hash and its ledger block hash
+
+18
+00:02:08,849 --> 00:02:11,249
+Tamper-evident by design
+Every decision is SHA-256 hash-chained to the one before it
+
+19
+00:02:11,249 --> 00:02:15,199
+Change one number — the chain breaks
+Editing block #2 on a copy is detected instantly; the real ledger stays intact
+
+20
+00:02:15,399 --> 00:02:22,750
+Engineered to scale
+Spark ETL in 11 stages  ·  12/12 data-quality rules  ·  64× more data in 1.4× the time
+
+21
+00:02:22,750 --> 00:02:27,800
+Light or dark. Desktop or phone.
+Responsive web app — every page tested at phone width
